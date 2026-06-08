@@ -1,6 +1,6 @@
 # AI VPN Router
 
-macOS 選單列小工具：一鍵把 AI 服務（ChatGPT / Claude / Gemini / Copilot）的流量強制走 Wi-Fi 直連、**繞過 VPN 隧道**，免開 Terminal、免反覆輸密碼。
+macOS 小工具：一鍵把 AI 服務（ChatGPT / Claude / Gemini / Copilot）的流量強制走 Wi-Fi 直連、**繞過 VPN 隧道**，免開 Terminal、免反覆輸密碼。提供視窗介面（大按鈕直接切換）＋ 選單列輔助圖示。
 
 ![icon](AIVPNRouter/Resources/icon_1024.png)
 
