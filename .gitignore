@@ -1,0 +1,9 @@
+# 編譯產物（請用 build.sh 自行編譯）
+build/
+
+# macOS
+.DS_Store
+
+# 壓縮檔 / Codex 生圖 log
+*.zip
+AIVPNRouter/Resources/gen_icon.out
