@@ -8,6 +8,7 @@ ROOT="$(pwd)"
 BUILD="$ROOT/../build"
 APP="$BUILD/AIVPNRouter.app"
 SWIFTC="/Library/Developer/CommandLineTools/usr/bin/swiftc"
+LIPO="/Library/Developer/CommandLineTools/usr/bin/lipo"
 SDK="/Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk"
 TARGET="arm64-apple-macosx14.0"
 
@@ -15,10 +16,13 @@ echo "🧹 清理舊產物…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-echo "🔨 編譯 Swift…"
-"$SWIFTC" -sdk "$SDK" -target "$TARGET" -O \
-    "$ROOT/Sources/main.swift" \
-    -o "$APP/Contents/MacOS/AIVPNRouter"
+echo "🔨 編譯 Swift（通用版 arm64 + x86_64）…"
+BIN="$APP/Contents/MacOS/AIVPNRouter"
+"$SWIFTC" -sdk "$SDK" -target arm64-apple-macosx14.0  -O "$ROOT/Sources/main.swift" -o "$BUILD/bin_arm64"
+"$SWIFTC" -sdk "$SDK" -target x86_64-apple-macosx14.0 -O "$ROOT/Sources/main.swift" -o "$BUILD/bin_x86_64"
+"$LIPO" -create "$BUILD/bin_arm64" "$BUILD/bin_x86_64" -output "$BIN"
+rm -f "$BUILD/bin_arm64" "$BUILD/bin_x86_64"
+echo "   架構：$("$LIPO" -archs "$BIN")"
 
 echo "📦 組裝 bundle…"
 cp "$ROOT/Resources/ai-vpn-router.sh" "$APP/Contents/Resources/ai-vpn-router.sh"

@@ -16,12 +16,28 @@ macOS 選單列小工具：一鍵把 AI 服務（ChatGPT / Claude / Gemini / Cop
 
 ## 編譯與安裝
 ```bash
-./AIVPNRouter/build.sh
+./AIVPNRouter/build.sh        # 編出通用版（Intel + Apple Silicon）
 open build/AIVPNRouter.app
 ```
 > 用 Command Line Tools 的 swiftc + MacOSX15 SDK 編譯，不需開完整 Xcode 專案。
+> 產物為 universal binary（`x86_64 arm64`），Intel 與 Apple Silicon 皆可執行。
 
 詳細說明見 [AIVPNRouter/README.md](AIVPNRouter/README.md)。
+
+## 給朋友安裝（不需自己編譯）
+App 未做付費簽章，朋友第一次打開需手動放行：
+
+1. 解壓 `AIVPNRouter.zip`，把 `AIVPNRouter.app` 拖到「應用程式」。
+2. 第一次打開：在 App 上**右鍵 → 打開**；若顯示「已損毀/無法驗證」，在終端機執行：
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/AIVPNRouter.app
+   ```
+3. 選單列出現「AI」圖示 → 選「⚙️ 安裝 helper」輸入一次自己的密碼。
+4. 點「🚀 開啟分流」即可。
+
+完整圖文步驟見 [AIVPNRouter/INSTALL_給朋友.txt](AIVPNRouter/INSTALL_給朋友.txt)。
+
+> 沒有 Apple 開發者帳號（$99/年）+ 公證，就無法免除上述 Gatekeeper 放行步驟，這是 macOS 的限制，非 bug。
 
 ## 專案結構
 ```

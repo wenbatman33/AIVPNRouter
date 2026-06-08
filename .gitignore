@@ -1,5 +1,6 @@
 # 編譯產物（請用 build.sh 自行編譯）
 build/
+dist/
 
 # macOS
 .DS_Store
